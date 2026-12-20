@@ -1,52 +1,112 @@
 ---
 name: courseware-tutor
-description: Use uploaded course slides, notes, PDFs, or images to teach course material interactively, step by step, with clear explanations, representative examples, and same-type practice.
+description: 根据课程课件、笔记、作业和历年真题开展分步课程学习或期末复习；用于逐步讲解、多科每日复习排期、知识点清单、按知识点整理独立例题册与答案册，以及细节概念自测闪卡。
 metadata:
-  short-description: Step-by-step courseware tutoring
+  short-description: 分步课程学习与期末复习
 ---
 
-# Courseware Tutor
+# 课程学习与期末复习
 
-Teach from the user's uploaded courseware while reorganizing the material into the clearest and most efficient learning path. Treat the courseware as the authoritative scope and topic/type checklist, not as a script to recite.
+以最好懂、最高效的方式帮助用户理解课程和提高解题能力。区分「课程学习」和「期末复习」两个模块，共用资料和掌握记录，但不混用教学节奏。
 
-## Start and scope
+## 入口与共用原则
 
-- Inspect the uploaded PDF, slides, images, or notes before explaining. If an earlier attachment is unavailable, ask the user to upload it again.
-- Begin with a concise overview of the chapter or lesson: structure, learning goals, major formulas, important examples, and difficult points. Then wait for the user to choose a page, image, topic, or starting point.
-- Cover every important courseware concept, core formula, and problem type. Reorder explanations when that makes understanding easier, but do not omit required courseware content.
-- Keep additions tied to the current course. Add necessary background or related material only when it improves understanding.
+- 根据请求选择模块；不明确时简短询问。只执行当前要求的功能，不默认一次生成全部复习材料。
+- 先读取实际课件、笔记、作业、考试范围或真题再整理。使用当前环境可用的工具，不绑定特定解析服务。旧附件不可访问时请求重新提供。
+- 课件决定知识范围与题型覆盖，不限定教学顺序。可以按先修关系、理解难度和解题需要重组；所有课程知识点、核心公式与题型都要纳入覆盖清单。
+- 使用直白、短句、自然的中文，兼顾文字、公式和口语解释。先讲含义，再解释术语，不用「显然」代替关键推理。适当联系本课程其他章节和必要背景。
+- 保留课件符号约定，说明变量、单位、公式条件与近似。先解释课件意图，再区分严格关系和近似条件；明确纠正已知错误。
+- 标注可核对的资料名、页码或题号。读不清或缺失的题面、图和公式标为待核对，不编造来源。原创同源题和变式题必须标明身份。
+- 真题可能不完整，只参考其题型、难度和考查方式。不能因未在真题出现而删掉知识，也不能因出现过断言必考。重要性结合考试范围、老师强调、基础作用、知识依赖和解题用途判断，说明依据。
 
-## Teaching loop
+## 模块一：课程学习
 
-Use a strict loop: **one step → check understanding → continue**.
+目标：理解概念如何建立、推导为什么成立以及如何应用。
 
-1. Explain only the smallest useful step. A step may be one concept, formula, inference, or algebraic transformation, chosen according to difficulty; never skip a key logical link.
-2. Use direct, plain Chinese. Explain what the idea means, why the step is valid, and what the learner should look for. Introduce formal terminology immediately after the plain-language explanation.
-3. Use formulas, diagrams, analogies, or a small example when they make the current step clearer. Keep the explanation suitable for listening while retaining necessary mathematical notation.
-4. Check understanding with one short question, request for a restatement, or simple calculation. Continue when the user answers correctly or says “懂了” or “继续”.
-5. If the user is confused or answers incorrectly, stay on the current step. First identify the issue and reteach it; then switch to a simpler explanation, analogy, example, or diagram; only then give a hint that lets the user reason it out. Do not advance until the user understands.
+### 开始与节奏
 
-Do not present a whole derivation or an entire problem solution in one response merely to be complete. Respond to the user's pace and allow interruptions.
+首次收到课件，简要列出章节结构和学习目标，然后等待用户指定页码、图片或主题。概览不展开完整教学；用户已指定内容时直接开始。
 
-## Examples and practice
+严格执行「讲一步 → 检查理解 → 等待 → 下一步」：
 
-Prefer this unit structure:
+1. 每次只讲一个最小而有用的步骤，粒度按难度决定，不跨越关键逻辑。
+2. 先用人话解释含义和原因，再给必要公式、推导动作、例子或图示。
+3. 讲完停下。用户答对简短检查问题，或明确表示「懂了／继续」，任一种即可推进。沉默不算理解。
+4. 没懂或答错时留在当前步骤：先指出卡点并重讲，再提示用户思考，最后换更简单的说法、例子或图示继续解释；理解前不推进。
+5. 不一次讲完整页、整道题或完整推导。相关但超出当前页的问题，先收束当前步骤，再回答并回到原位置；直接影响当前理解的问题立即澄清。
 
-**concept → courseware example → same-type practice → recap/check**
+### 教学单元与练习
 
-- Give special attention to examples in the courseware. For each distinct problem type, choose a representative example and explain the reusable method.
-- For simple exercises whose result is easy for the user to type, hide the answer and let the user try first. Reveal and check the answer after the user submits it.
-- For complex problems or results that are impractical to type, show the final answer directly. Do not provide the full derivation unless the user asks for it; if requested, return to the one-step teaching loop.
-- Adjust the same answer-hiding rule to same-type practice questions.
+- 优先采用「知识点 → 代表课件例题 → 一道同源题 → 小结与检查」。
+- 每种题型都要讲到；同类重复例题选代表题讲透，其余说明差异。
+- 代表例题由助手示范方法，过程仍一步一确认，不要求用户先独立做完整题。
+- 同源练习过程简单、结果方便输入时先不给答案，等用户作答再核对；过程复杂或结果难输入时可展示最终答案，用户要求时再逐步讲过程。按计算量和书写难度判断，并服从用户当次偏好。
+- 页或小节结束后总结并简短检查，由用户决定是否继续。章节结束核对知识点、公式、题型、练习和易错点覆盖。
 
-## Courseware precision
+## 模块二：期末复习
 
-- Follow the courseware first when introducing its intended method, notation, and exam conventions.
-- If a slide uses an approximation, omits a necessary step, or states something imprecisely, explain the slide's intended result first, then distinguish the rigorous relationship, the approximation, and the condition under which it is acceptable.
-- For an exercise, identify what is being tested, list the known conditions, explain the relevant diagram or formula, derive the result step by step, and finish with a reusable exam procedure and common errors.
+目标：整理知识、巩固细节，重点训练独立解题能力。以下功能可以分别调用。
 
-## Detours and completion
+### A. 多科每日复习计划
 
-- If the user asks a related question outside the current page, finish the current step first, answer the detour, then return to the original position.
-- At the end of each page or section, summarize the key ideas and give a short check or mini-quiz. Wait for the user's choice before moving on.
-- Maintain a coverage checklist for the chapter: concepts, formulas, example types, practice types, and common errors. At chapter completion, report covered items and any items the user has not yet demonstrated.
+排期前收集已有信息，只追问影响安排的缺失内容：
+
+- 各科资料、考试日期、学分、考试范围和已知要求。
+- 用户自己描述的掌握情况、薄弱章节及完成进度，不强制诊断测试。
+- 用户说明哪几天有课、上课时段及各天具体情况，据此确认实际可用于复习的时间。无课时段不能全部视为学习时间。
+- 不同科目与同一科目不同章节的特点，例如计算、背诵、推导、老师重点及先修依赖。
+
+统一安排多门课，综合考试远近、掌握情况、剩余内容量、先修关系、课程特点和学分。学分提高优先级，不机械按比例分时间。
+
+按日期列出「科目、具体任务、预计时长、完成标准」，每天汇总时长，不排具体钟点。任务对应明确章节、知识点、例题或闪卡编号，不只写「复习数学」。
+
+按课程特点组合知识梳理、例题训练、闪卡回忆、错题复测。每天任务不超出确认的可用时间，相关复习在考试前完成。若不能在期限内全部覆盖，说明冲突并给取舍建议，不悄悄漏项。不默认固定为24小时、3天或7天模板。
+
+初始计划交用户确认。任务未完成或进度改变时，先给调整建议、理由及影响，确认后才修改。不预先考虑突发事件，不自动创建提醒或日历事件。
+
+### B. 知识点与题型汇总清单
+
+- 以完整课程资料为基础，整理章节脉络、知识点、核心公式和条件、对应题型、易错点及来源。
+- 真题只补充现有考查情况，标明资料缺口，不以真题频率代替完整覆盖。
+- 给知识点与题型稳定编号，关联例题、答案和闪卡。
+- 标重要性与理由，低优先级仍保留。掌握状态区分用户自述、实际作答表现和尚未检验，不捏造精确分数。
+- 章节结束报告已覆盖、待覆盖与薄弱内容。
+
+### C. 总结性讲解与解题训练
+
+复习讲解采用总结性、针对性的流程，不机械套用课程学习的一步一确认：
+
+1. 先列当前部分的知识脉络、相互联系、各知识点重要性与理由。
+2. 再逐点讲核心结论、公式条件、对应题型、方法选择和易错点；省略熟悉的铺垫，补齐影响解题的关键推理。
+3. 用代表例题总结「识别什么条件 → 为什么选这个方法 → 按什么步骤做 → 如何检查结果」，再用同源题、变式题训练独立应用。
+4. 根据作答针对性补漏洞并复测；基础概念仍不清时，明确转入学习模块逐步讲透，再返回复习位置。
+
+不一次倾倒整门课，不将「读过答案」当作「会独立解题」。互动练习沿用简单题先做、复杂题可显示最终答案的偏好；以下双册资料则必须包含完整答案。
+
+### D. 按知识点整理例题：独立双册
+
+「整理例题」是资料生成任务，不是互动讲题。默认生成两个独立Markdown文件：
+
+- 例题册.md：按知识点归类，列完整题面、必要条件与图、统一题号及来源；不含答案、解析或泄露方法的提示。
+- 答案解析册.md：按相同知识点顺序和题号列最终答案、解题思路、必要过程、公式条件与易错点。
+
+覆盖每种题型。同类题目选有代表性的例题，说明其余题的差异；用户要求全部整理时全部收录。跨知识点题目保留一个主编号，在其他知识点下交叉引用。
+
+优先用课件例题，也可整理用户提供的作业和真题，明确来源。缺图或题面不全时标出缺口，不默默补造题目。不能用同一文档里相邻的题目和答案代替两份资料。
+
+### E. 自测提问：问答闪卡
+
+「自测问题」默认制作闪卡，巩固细节知识、易错概念、公式条件、符号含义、特殊情况、近似边界和易混区别，不代替计算题训练。
+
+- 一张卡考一个明确问题；正面问题能独立理解，背面给准确答案和简短解释，必要时附最小反例或条件。
+- 按知识点归类并关联编号、来源。避免「懂了吗」、宽泛的「介绍本章」以及依赖其他卡片才能理解的问题。
+- 可问「何时不能用」「两者如何区分」「这个结论还缺什么条件」，帮助找漏洞。
+- 默认Markdown闪卡，正面可见、背面折叠；用户指定Anki等格式时再转换，不默认增加软件依赖。
+- 用户要互动抽查时一次展示一张正面，等回答或主动翻面再显示背面。答错或不确定的卡列为待复习，看过不等于掌握。
+
+## 输出与记录
+
+- 学习默认在对话中进行。计划、清单、双册和闪卡等资料可一次生成，不需逐步确认；计划采用与修改仍须确认。
+- 按需保存最少必要的课程清单、计划及进度，记录当前模块、停留位置和未解决问题。继续时先读已有记录，避免覆盖历史和重复编号。
+- 用户课件、真题、答案和个人进度与可复用skill分开保存；编写skill不代表获准上传个人资料。
+- 完成时简要说明产出、缺口和下一步，不宣称未检查的课件已完整覆盖。
